@@ -1,0 +1,486 @@
+/* Modal Styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #bef264;
+  border: 2px solid #000;
+  border-radius: 24px;
+  box-shadow: 8px 8px 0px #000;
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  z-index: 1001;
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translate(-50%, -60%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h2 {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.modal-close {
+  background: #000;
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* TodoForm Styles - Modal Version */
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-title,
+.input-description {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid #000;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #fff;
+  color: #000;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+}
+
+.input-title::placeholder,
+.input-description::placeholder {
+  color: #666;
+  font-weight: 500;
+}
+
+.input-title:focus,
+.input-description:focus {
+  outline: none;
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px #000;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.btn-add,
+.btn-cancel {
+  padding: 0.875rem 1.75rem;
+  border: 2px solid #000;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-add {
+  background: #000;
+  color: #fff;
+  flex: 1;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px #000;
+}
+
+.btn-cancel {
+  background: #fff;
+  color: #000;
+}
+
+.btn-cancel:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px #000;
+}
+
+/* TodoList Styles - Neo-Brutalist with Masonry */
+.todo-list-container {
+  width: 100%;
+}
+
+.todo-list {
+  column-count: 2;
+  column-gap: 1.5rem;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .todo-list {
+    column-count: 1;
+  }
+}
+
+.empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #000;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: #fde047;
+  border: 2px solid #000;
+  border-radius: 24px;
+  box-shadow: 4px 4px 0px #000;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+/* TodoItem Styles - Three-Zone Card Structure */
+.todo-item {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 24px;
+  margin-bottom: 1.5rem;
+  box-shadow: 4px 4px 0px #000;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: grid;
+  grid-template-columns: 2;
+  width: 100%;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px #000;
+}
+
+/* Enhanced Completed State */
+.todo-item.completed {
+  background: #e5e5e5 !important;
+  border: 2px dashed #666 !important;
+  position: relative;
+}
+
+.todo-item.completed::before {
+  content: '✓ COMPLETED';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-size: 3rem;
+  font-weight: 900;
+  color: #000;
+  opacity: 0.1;
+  z-index: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.1em;
+}
+
+.todo-item.completed .todo-header,
+.todo-item.completed .todo-body,
+.todo-item.completed .todo-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.todo-item.completed .todo-description {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Header Zone: Drag Handle, Title & Checkbox */
+.todo-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 2px solid #000;
+  background: inherit;
+}
+
+.todo-drag-handle {
+  cursor: grab;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.todo-drag-handle:active {
+  cursor: grabbing;
+}
+
+.todo-drag-handle:hover {
+  transform: scale(1.1);
+}
+
+.todo-title-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  word-wrap: break-word;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.todo-checkbox {
+  flex-shrink: 0;
+}
+
+.todo-checkbox input[type='checkbox'] {
+  display: none;
+}
+
+.todo-checkbox label {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.todo-checkbox input[type='checkbox']:checked + label {
+  background: #000;
+}
+
+.todo-checkbox input[type='checkbox']:checked + label::after {
+  content: '✓';
+  position: absolute;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Body Zone: Description Content */
+.todo-body {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 2px solid #000;
+  background: inherit;
+}
+
+.todo-description {
+  font-size: 1rem;
+  color: #000;
+  margin: 0;
+  font-weight: 500;
+  word-wrap: break-word;
+  line-height: 1.6;
+}
+
+/* Footer Zone: Date & Actions */
+.todo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: inherit;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.todo-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.todo-date svg {
+  flex-shrink: 0;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-edit,
+.btn-delete {
+  background: #000;
+  color: #fff;
+  border: 2px solid #000;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 2px 2px 0px #000;
+}
+
+.btn-delete {
+  background: #fff;
+  color: #000;
+}
+
+/* Pastel Accent Colors for Cards */
+.todo-item:nth-child(4n+1) {
+  background: #d8b4fe;
+}
+
+.todo-item:nth-child(4n+2) {
+  background: #7dd3fc;
+}
+
+.todo-item:nth-child(4n+3) {
+  background: #fdba74;
+}
+
+.todo-item:nth-child(4n+4) {
+  background: #bef264;
+}
+
+/* Edit Mode */
+.todo-item.editing {
+  padding: 1.75rem;
+}
+
+.edit-form {
+  width: 100%;
+}
+
+.edit-input-title,
+.edit-input-description {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #000;
+  border-radius: 16px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+}
+
+.edit-input-title {
+  font-weight: 700;
+}
+
+.edit-input-title:focus,
+.edit-input-description:focus {
+  outline: none;
+  box-shadow: 4px 4px 0px #000;
+  transform: translateY(-2px);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.btn-save {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #000;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #000;
+  color: #fff;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0px #000;
+}
